@@ -1,0 +1,143 @@
+﻿<Window x:Class="VirusSimulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VirusSimulator"
+        mc:Ignorable="d"
+        Title="⚠️ Virüs Simülatörü - EĞİTİM AMAÇLI" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#2C2C2C">
+    
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="3"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C82333"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#DC3545" Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="⚠️" FontSize="28" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Text="Virüs Simülatörü" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="(EĞİTİM AMAÇLI - ZARARSIZ)" 
+                           FontSize="12" 
+                           Foreground="#FFD700"
+                           VerticalAlignment="Center"
+                           Margin="20,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Warning -->
+            <Border Grid.Row="0" 
+                    Background="#FFC107" 
+                    Padding="15" 
+                    Margin="0,0,0,20"
+                    CornerRadius="5">
+                <TextBlock Text="⚠️ UYARI: Bu uygulama EĞİTİM AMAÇLIDIR. Gerçek bir virüs değildir. Sadece antivirüs yazılımı geliştirmek için kullanılır." 
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           Foreground="#333"/>
+            </Border>
+
+            <!-- Controls -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <TextBlock Text="Virüs Simülasyonu" 
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="0,0,0,20"
+                           HorizontalAlignment="Center"/>
+
+                <Button Content="🦠 Test Dosyasına Virüs İmzası Ekle" 
+                        Click="InjectSignatureButton_Click"
+                        Background="#DC3545"
+                        Margin="0,10"/>
+
+                <Button Content="📁 Klasöre Test Dosyaları Oluştur" 
+                        Click="CreateTestFilesButton_Click"
+                        Background="#FFC107"
+                        Foreground="Black"
+                        Margin="0,10"/>
+
+                <Button Content="🔄 Kendini Kopyala (Simülasyon)" 
+                        Click="SelfReplicateButton_Click"
+                        Background="#17A2B8"
+                        Margin="0,10"/>
+
+                <Button Content="📝 Kayıt Defterine İz Bırak (Simülasyon)" 
+                        Click="RegistryTraceButton_Click"
+                        Background="#6C757D"
+                        Margin="0,10"/>
+            </StackPanel>
+
+            <!-- Status -->
+            <Border Grid.Row="2" 
+                    Background="#1E1E1E" 
+                    Padding="10"
+                    CornerRadius="5"
+                    Margin="0,20,0,0">
+                <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="StatusText" 
+                               Text="Hazır - Virüs simülasyonu başlatılabilir"
+                               TextWrapping="Wrap"
+                               FontSize="11"
+                               Foreground="#28A745"
+                               FontFamily="Consolas"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#1E1E1E" Padding="10">
+            <TextBlock Text="⚠️ EĞİTİM AMAÇLI - Gerçek bir virüs değildir!" 
+                       FontSize="11"
+                       Foreground="#FFC107"
+                       HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>
